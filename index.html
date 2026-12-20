@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="loginPage" class="page active">
+  <div class="auth-shell">
+    <aside class="auth-brand">
+      <div class="auth-logo">
+        <span class="auth-logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>
+        </span>
+        CAMPUS SUITE
+      </div>
+      <div class="auth-hero">
+        <h2>Student Management System</h2>
+        <p>One organized workspace for student records, attendance, grades, fees and class schedules.</p>
+        <ul class="auth-points">
+          <li><i>👥</i>Student records &amp; profiles</li>
+          <li><i>✅</i>Daily attendance tracking</li>
+          <li><i>📊</i>Grades, fees &amp; instant reports</li>
+        </ul>
+      </div>
+      <div class="auth-foot">© 2026 Student Management System</div>
+    </aside>
+
+    <div class="auth-form-wrap">
+      <form class="auth-form" onsubmit="event.preventDefault();login()" autocomplete="on">
+        <span class="eyebrow">ADMIN PORTAL</span>
+        <h1>Welcome back</h1>
+        <p class="sub">Sign in to manage your students, attendance and reports.</p>
+
+        <div id="loginError" class="auth-error" role="alert"></div>
+
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <div class="auth-input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input id="username" placeholder="Enter your username" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="auth-input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="toggle-pw" onclick="togglePassword()" aria-label="Show or hide password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label><input type="checkbox" id="rememberMe"> Remember me</label>
+          <a href="#" onclick="event.preventDefault();showLoginError('Please contact your administrator to reset your password.')">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="auth-submit">
+          SIGN IN
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>      </form>
+    </div>
+  </div>
+</section>
+
+<section id="dashboardPage" class="page">
+  <div class="card">
+    <div class="top-actions"><button onclick="logout()">Logout</button></div>
+    <h1>DASHBOARD</h1><p style="padding:8px 28px 0;margin:0;color:#64748b;font-size:13px">Manage student information, attendance, and class reports in one place.</p>
+    <div class="menu">
+      <button class="active" onclick="showPanel('students')">Students</button>
+      <button onclick="showPanel('attendance')">Attendance</button>
+      <button onclick="showPanel('grades')">Grades</button>
+      <button onclick="showPanel('fees')">Fees</button>
+      <button onclick="showPanel('classes')">Classes</button>
+      <button onclick="showPanel('announcements')">Announcements</button>
+      <button onclick="showPanel('reports')">Reports</button>
+    </div>
+
+    <div id="students" class="panel active">
+      <h2>Student Records</h2>
+      <div class="field"><label>Student ID</label><input id="studentId" placeholder="e.g. 2026-0001"></div>
+      <div class="field"><label>Student Name</label><input id="studentName" placeholder="Enter full student name"></div>
+      <div class="field"><label>Course/Program</label><input id="studentCourse" placeholder="e.g. BSCS"></div>
+      <div class="field"><label>Year & Section</label><input id="studentSection" placeholder="e.g. 3C"></div>
+      <div class="field"><label>Email Address</label><input id="studentEmail" type="email" placeholder="student@email.com"></div>
+      <div class="field"><label>Contact Number</label><input id="studentPhone" placeholder="09XX XXX XXXX"></div>
+      <button id="studentSaveButton" onclick="addStudent()">Add Student</button>
+      <button onclick="clearStudentForm()" style="background:#64748b">Clear Form</button>
+      <div class="field"><label>Search Student</label><input id="studentSearch" placeholder="Search by ID, name, or course..." oninput="render()"></div>
+      <table><thead><tr><th>ID</th><th>Student Name</th><th>Course</th><th>Year/Section</th><th>Contact</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table>
+    </div>
+
+    <div id="attendance" class="panel">
+      <h2>Attendance Record</h2>
+      <div class="field"><label>Attendance Date</label><input type="date" id="attendanceDate" onchange="render()"></div>
+      <button onclick="markAllPresent()">Mark All Present</button>
+      <table><thead><tr><th>Student ID</th><th>Student Name</th><th>Status</th></tr></thead><tbody id="attendanceTable"></tbody></table>
+    </div>
+
+    <div id="grades" class="panel">
+      <h2>Academic Grades</h2>
+      <div class="field"><label>Student</label><select id="gradeStudent"></select></div>
+      <div class="field"><label>Subject</label><input id="gradeSubject" placeholder="Enter subject"></div>
+      <div class="field"><label>Grade (0–100)</label><input id="gradeValue" type="number" min="0" max="100" step="0.01" placeholder="Enter grade"></div>
+      <button onclick="addGrade()">Save Grade</button>
+      <table><thead><tr><th>Student</th><th>Subject</th><th>Grade</th><th>Remark</th><th>Action</th></tr></thead><tbody id="gradeTable"></tbody></table>
+    </div>
+
+    <div id="fees" class="panel">
+      <h2>Student Fees</h2>
+      <div class="field"><label>Student</label><select id="feeStudent"></select></div>
+      <div class="field"><label>Fee Description</label><input id="feeDescription" placeholder="e.g. Tuition Fee"></div>
+      <div class="field"><label>Amount (PHP)</label><input id="feeAmount" type="number" min="0" step="0.01" placeholder="Enter amount"></div>
+      <div class="field"><label>Payment Status</label><select id="feeStatus"><option>Unpaid</option><option>Partial</option><option>Paid</option></select></div>
+      <button onclick="addFee()">Add Fee Record</button>
+      <table><thead><tr><th>Student</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="feeTable"></tbody></table>
+    </div>
+
+    <div id="classes" class="panel">
+      <h2>Class & Course Management</h2>
+      <div class="notice">Create class offerings and assign a course, section, instructor, room, and schedule.</div>
+      <div class="field"><label>Class / Subject Name</label><input id="className" placeholder="e.g. Database Management"></div>
+      <div class="field"><label>Course & Section</label><input id="classSection" placeholder="e.g. BSCS 3C"></div>
+      <div class="field"><label>Instructor</label><input id="classInstructor" placeholder="Instructor name"></div>
+      <div class="field"><label>Room</label><input id="classRoom" placeholder="e.g. Laboratory 2"></div>
+      <div class="field"><label>Schedule</label><input id="classSchedule" placeholder="e.g. Mon/Wed 9:00–10:30 AM"></div>
+      <button onclick="addClass()">Add Class</button>
+      <table><thead><tr><th>Subject / Class</th><th>Course & Section</th><th>Instructor</th><th>Room</th><th>Schedule</th><th>Action</th></tr></thead><tbody id="classTable"></tbody></table>
+    </div>
+
+    <div id="announcements" class="panel">
+      <h2>School Announcements</h2>
+      <div class="notice">Post reminders and important school updates for the dashboard.</div>
+      <div class="field"><label>Announcement Title</label><input id="announcementTitle" placeholder="Enter announcement title"></div>
+      <div class="field"><label>Message</label><input id="announcementMessage" placeholder="Write a short announcement"></div>
+      <button onclick="addAnnouncement()">Publish Announcement</button>
+      <div id="announcementList"></div>
+    </div>
+
+    <div id="reports" class="panel">
+      <h2>Reports & Data Backup</h2>
+      <p><strong>Total Students:</strong> <span id="totalStudents">0</span></p>
+      <p><strong>Present:</strong> <span id="presentCount">0</span></p>
+      <p><strong>Absent:</strong> <span id="absentCount">0</span></p>
+      <p><strong>Late:</strong> <span id="lateCount">0</span></p>
+      <p><strong>Paid Fees:</strong> <span id="paidFees">₱0.00</span></p>
+      <p><strong>Unpaid Fees:</strong> <span id="unpaidFees">₱0.00</span></p>
+      <h2>Export & Backup</h2>
+      <button onclick="exportStudents()">Export Student List (CSV)</button>
+      <button onclick="exportAttendance()">Export Attendance (CSV)</button>
+      <button onclick="backupData()">Download Full Backup</button>
+      <div class="field"><label>Restore Backup (JSON)</label><input type="file" id="restoreFile" accept=".json,application/json"></div>
+      <button onclick="restoreData()" style="background:#64748b">Restore Backup</button>
+    </div>
+  </div>
+</section>
+<div id="profileModal" class="modal-backdrop" onclick="if(event.target===this)closeProfile()">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Student Profile</h2><button class="secondary" onclick="closeProfile()">Close</button></div>
+    <div id="profileContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
